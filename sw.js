@@ -3,10 +3,10 @@
  * - 同源靜態檔（圖示等）：快取優先，背景更新
  * - 跨網域資源（CDN、圖片）：不攔截，交給瀏覽器處理
  */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = 'jinsui-' + VERSION;
 const SHELL = ['./', './index.html', './manifest.webmanifest',
-  './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
+  './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './street3d.js', './vendor/three.module.min.js'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
